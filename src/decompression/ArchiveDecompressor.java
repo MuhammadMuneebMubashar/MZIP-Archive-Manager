@@ -161,20 +161,21 @@ public class ArchiveDecompressor {
 
                 ArchieveEntry entry = entries.get(i);
 
+                String storedPath = entry.getRelativePath();
+
                 Path relative = Path.of(
-                        entry.getRelativePath()
-                                .replace('/', File.separatorChar)
+                        storedPath.replace('/', File.separatorChar)
                 ).normalize();
 
                 if (relative.isAbsolute() || relative.startsWith("..")) {
                     throw new IOException("Unsafe archive path");
                 }
 
-                if (i == 0 && !relative.toString().equals(".")) {
+                if (i == 0 && !storedPath.equals(".")) {
                     throw new IOException("Invalid root entry");
                 }
 
-                if (i > 0 && relative.toString().equals(".")) {
+                if (i > 0 && storedPath.equals(".")) {
                     throw new IOException("Unexpected root entry");
                 }
 
