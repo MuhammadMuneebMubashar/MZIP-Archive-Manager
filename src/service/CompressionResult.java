@@ -1,4 +1,4 @@
-package com.muneeb.mzip.service;
+package service;
 
 import java.nio.file.Path;
 
